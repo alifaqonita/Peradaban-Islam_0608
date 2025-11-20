@@ -1,0 +1,196 @@
+/* ========== GLOBAL ========== */
+html {
+  scroll-behavior: smooth;
+}
+ 
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: #dfe8dd; /* sage soft */
+  color: #2e3a2b;
+}
+
+/* Fade animation */
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: .8s ease;
+}
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== NAVBAR ========== */
+nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(185, 203, 181, 0.45); /* sage medium glass */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 18px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+nav .logo {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #2e3a2b;
+}
+
+nav ul {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #2e3a2b;
+}
+
+nav ul li a:hover {
+  color: #4b5f4a; /* sage dark */
+}
+
+.menu-toggle {
+  font-size: 28px;
+  cursor: pointer;
+  display: none;
+}
+
+/* ========== HERO ========== */
+.hero {
+  height: 100vh;
+  background-image: url('image/masjid.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* ========== CARDS (1 KOLOM GREEN SAGE) ========== */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.card {
+  background: rgba(255,255,255,0.35);
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(75, 95, 74, 0.18); /* sage shadow */
+  border: 1px solid rgba(75, 95, 74, 0.15);
+  transition: .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(75, 95, 74, 0.25);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  height: auto;       /* biar tinggi menyesuaikan */
+  object-fit: contain; 
+  margin-bottom: 10px;
+  background: #ffffff80;  /* biar tidak ada area kosong hitam */
+  padding: 5px;          /* opsional biar lebih rapi */
+}
+
+
+.card h3 {
+  color: #4b5f4a; /* sage dark */
+  font-weight: 700;
+}
+
+/* ========== SECTION ========== */
+.section {
+  padding: 80px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 3em;
+  margin-bottom: 30px;
+  color: #4b5f4a; /* sage dark */
+}
+
+/* ========= FOOTER ========= */
+footer {
+  background: rgba(185,203,181,0.4);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  text-align: center;
+  margin-top: 40px;
+  color: #2e3a2b;
+  font-weight: 600;
+  border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ========== RESPONSIVE MOBILE ========== */
+@media(max-width: 768px){
+  nav ul {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: rgba(185,203,181,0.6);
+    width: 200px;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 0 0 12px 12px;
+    backdrop-filter: blur(10px);
+  }
+
+  nav ul.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+}
